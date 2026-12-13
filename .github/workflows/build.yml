@@ -1,4 +1,3 @@
-
 name: Build Android APK
 on: [push]
 
@@ -15,6 +14,8 @@ jobs:
           flutter create temp_app --platforms=android
           cp -r temp_app/android .
           rm -rf temp_app
+          sed -i 's|mavenCentral()|maven { url "https://googleapis.com" }\n        mavenCentral()|g' android/settings.gradle android/build.gradle 2>/dev/null || true
+          sed -i 's|mavenCentral()|maven { url = uri("https://googleapis.com") }\n        mavenCentral()|g' android/settings.gradle.kts android/build.gradle.kts 2>/dev/null || true
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
